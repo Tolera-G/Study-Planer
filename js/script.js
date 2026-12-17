@@ -95,6 +95,12 @@ taskList.addEventListener("click", function (event) {
     });
     render();
   }
+    if (action === "done") {
+    tasks = tasks.map(function (task) {
+      return task.id === id ? { ...task, done: !task.done } : task;
+    });
+    render();
+  }
 });
 // ===== 5. STARTUP =====
 render();
