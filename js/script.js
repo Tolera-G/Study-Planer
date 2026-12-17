@@ -43,7 +43,13 @@ function render() {
     deleteBtn.textContent = "Delete";
     deleteBtn.dataset.id = task.id;
     deleteBtn.dataset.action = "delete";
-    actions.append(deleteBtn);
+        const doneBtn = document.createElement("button");
+    doneBtn.type = "button";
+    doneBtn.className = "btn-done";
+    doneBtn.textContent = task.done ? "Undo" : "Done";
+    doneBtn.dataset.id = task.id;
+    doneBtn.dataset.action = "done";
+    actions.append(doneBtn, deleteBtn);
 
     li.append(info, actions);
     taskList.append(li);
