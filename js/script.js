@@ -9,7 +9,36 @@ const taskList = document.querySelector("#task-list");
 const emptyMessage = document.querySelector("#empty-message");
 const taskCount = document.querySelector("#task-count");
 const filterButtons = document.querySelectorAll(".filter-btn");
-// ===== 2. FORM SUBMIT AND VALIDATION =====
+// ===== 2. STATE =====
+let tasks = [];
+// ===== 3. RENDER =====
+function render() {
+  taskList.innerHTML = "";
+  emptyMessage.hidden = tasks.length > 0;
+
+  tasks.forEach(function (task) {
+    const li = document.createElement("li");
+    li.className = task.done ? "task done" : "task";
+
+    const info = document.createElement("div");
+    info.className = "task-info";
+
+    const title = document.createElement("span");
+    title.className = "task-title";
+    title.textContent = task.title;
+
+    const meta = document.createElement("span");
+    meta.className = "task-meta";
+    meta.textContent = [task.subject, task.due ? "Due " + task.due : ""]
+      .filter(Boolean)
+      .join(" · ");
+
+    info.append(title, meta);
+    li.append(info);
+    taskList.append(li);
+  });
+}
+// ===== 4. EVENT LISTENERS =====
 taskForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -22,10 +51,20 @@ taskForm.addEventListener("submit", function (event) {
     return;
   }
 
+  const newTask = {
+    id: Date.now(),
+    title: title,
+    subject: subject,
+    due: due,
+    done: false,
+  };
+  tasks = [...tasks, newTask];
+  render();
+
   formError.textContent = "";
   titleInput.value = "";
   subjectInput.value = "";
   dueInput.value = "";
-
-  console.log("New task:", title, subject, due);
 });
+// ===== 5. STARTUP =====
+render();
