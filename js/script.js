@@ -83,5 +83,11 @@ taskForm.addEventListener("submit", function (event) {
   subjectInput.value = "";
   dueInput.value = "";
 });
+taskList.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  console.log(button.dataset.action, button.dataset.id);
+});
 // ===== 5. STARTUP =====
 render();
