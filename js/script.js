@@ -87,7 +87,14 @@ taskList.addEventListener("click", function (event) {
   const button = event.target.closest("button");
   if (!button) return;
 
-  console.log(button.dataset.action, button.dataset.id);
+    const id = Number(button.dataset.id);
+  const action = button.dataset.action;
+    if (action === "delete") {
+    tasks = tasks.filter(function (task) {
+      return task.id !== id;
+    });
+    render();
+  }
 });
 // ===== 5. STARTUP =====
 render();
