@@ -34,7 +34,18 @@ function render() {
       .join(" · ");
 
     info.append(title, meta);
-    li.append(info);
+        const actions = document.createElement("div");
+    actions.className = "task-actions";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "btn-delete";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.dataset.id = task.id;
+    deleteBtn.dataset.action = "delete";
+    actions.append(deleteBtn);
+
+    li.append(info, actions);
     taskList.append(li);
   });
 }
