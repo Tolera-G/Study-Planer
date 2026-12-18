@@ -9,6 +9,8 @@ const taskList = document.querySelector("#task-list");
 const emptyMessage = document.querySelector("#empty-message");
 const taskCount = document.querySelector("#task-count");
 const filterButtons = document.querySelectorAll(".filter-btn");
+// ===== STORAGE =====
+const STORAGE_KEY = "studyPlannerTasks";
 // ===== 2. STATE =====
 let tasks = [];
 // ===== 3. RENDER =====
