@@ -19,6 +19,7 @@ function render() {
     const doneCount = tasks.filter(function (task) {
     return task.done;
   }).length;
+    taskCount.textContent = doneCount + " of " + tasks.length + " done";
 
   tasks.forEach(function (task) {
     const li = document.createElement("li");
