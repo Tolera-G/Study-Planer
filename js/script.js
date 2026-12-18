@@ -90,6 +90,7 @@ taskForm.addEventListener("submit", function (event) {
     done: false,
   };
   tasks = [...tasks, newTask];
+    saveTasks();
   render();
 
   formError.textContent = "";
