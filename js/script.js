@@ -19,7 +19,11 @@ function render() {
     const doneCount = tasks.filter(function (task) {
     return task.done;
   }).length;
+      if (tasks.length === 0) {
+    taskCount.textContent = "No tasks";
+  } else {
     taskCount.textContent = doneCount + " of " + tasks.length + " done";
+  }
 
   tasks.forEach(function (task) {
     const li = document.createElement("li");
