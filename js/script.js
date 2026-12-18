@@ -14,6 +14,11 @@ const STORAGE_KEY = "studyPlannerTasks";
 function saveTasks() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
+function loadTasks() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved === null) return [];
+  return JSON.parse(saved);
+}
 // ===== 2. STATE =====
 let tasks = [];
 // ===== 3. RENDER =====
