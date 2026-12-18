@@ -11,6 +11,9 @@ const taskCount = document.querySelector("#task-count");
 const filterButtons = document.querySelectorAll(".filter-btn");
 // ===== STORAGE =====
 const STORAGE_KEY = "studyPlannerTasks";
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
 // ===== 2. STATE =====
 let tasks = [];
 // ===== 3. RENDER =====
