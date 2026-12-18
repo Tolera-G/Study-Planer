@@ -16,6 +16,10 @@ function render() {
   taskList.innerHTML = "";
   emptyMessage.hidden = tasks.length > 0;
 
+    const doneCount = tasks.filter(function (task) {
+    return task.done;
+  }).length;
+
   tasks.forEach(function (task) {
     const li = document.createElement("li");
     li.className = task.done ? "task done" : "task";
