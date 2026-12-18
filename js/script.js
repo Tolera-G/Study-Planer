@@ -108,12 +108,14 @@ taskList.addEventListener("click", function (event) {
     tasks = tasks.filter(function (task) {
       return task.id !== id;
     });
+        saveTasks();
     render();
   }
     if (action === "done") {
     tasks = tasks.map(function (task) {
       return task.id === id ? { ...task, done: !task.done } : task;
     });
+        saveTasks();
     render();
   }
 });
